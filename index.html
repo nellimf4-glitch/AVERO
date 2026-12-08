@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>АВЕРО — Атлас Ваших Ежедневных Радостей и Открытий</title>
+  <style>
+    :root {
+      --bg: #07090c;
+      --surface: #12161c;
+      --surface-2: #191f28;
+      --surface-3: #222a36;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f7fa;
+      --muted: #9aa6b5;
+      --pink: #FCAFC1;
+      --teal: #3D7584;
+      --ice: #89B8BF;
+      --accent-grad: linear-gradient(135deg, #FCAFC1 0%, #89B8BF 100%);
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 12, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-grad);
+      color: #000;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--pink);
+      color: #000;
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 16px;
+    }
+
+    .app-shell.mobile-preview {
+      max-width: 430px;
+      grid-template-columns: 1fr;
+      padding: 12px 12px 84px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: contents;
+    }
+
+    .single-col-view {
+      display: none;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .app-shell.mobile-preview .single-col-view {
+      max-width: 430px;
+      padding: 12px 12px 84px;
+    }
+
+    .single-col-view.active {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ice);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-group-title {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      font-weight: 600;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s ease;
+      user-select: none;
+    }
+
+    .chip.selected {
+      background: rgba(252, 175, 193, 0.16);
+      border-color: var(--pink);
+      color: var(--pink);
+      font-weight: 600;
+    }
+
+    .chip.scenario.selected {
+      background: var(--teal);
+      border-color: var(--ice);
+      color: #fff;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .filter-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .filter-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .filter-box strong {
+      color: var(--pink);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      margin-top: 12px;
+      padding: 11px 12px;
+      background: rgba(61, 117, 132, 0.16);
+      border: 1px solid rgba(137, 184, 191, 0.3);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toggle-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #2b333e;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--pink);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+      background: #000;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--accent-grad);
+      color: #000;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--pink);
+    }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Realistic Detailed City Map */
+    .map-card {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      min-height: 360px;
+      background: #0c1117;
+    }
+
+    .map-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .pill-stat {
+      pointer-events: auto;
+      background: rgba(7, 9, 12, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-stat b {
+      color: var(--pink);
+    }
+
+    .map-controls {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .map-ctrl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 17, 23, 0.9);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .map-ctrl-btn:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .map-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 6;
+      background: rgba(7, 9, 12, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    svg.city-map {
+      width: 100%;
+      height: 360px;
+      display: block;
+      user-select: none;
+    }
+
+    .map-node {
+      cursor: pointer;
+    }
+
+    .ai-banner {
+      background: linear-gradient(90deg, rgba(61, 117, 132, 0.24), rgba(252, 175, 193, 0.14));
+      border: 1px solid rgba(252, 175, 193, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ai-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink);
+      margin-top: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px var(--pink);
+    }
+
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stop-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stop-card.active-stop {
+      border-color: var(--pink);
+    }
+
+    .stop-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+
+    .stop-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .stop-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .stop-desc {
+      font-size: 13px;
+      color: #d6dde6;
+      margin: 8px 0 10px;
+    }
+
+    .stop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mini-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(137, 184, 191, 0.14);
+      color: var(--ice);
+    }
+
+    .reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .react-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .react-btn.liked {
+      background: rgba(137, 184, 191, 0.22);
+      border-color: var(--ice);
+    }
+
+    .react-btn.surprised {
+      background: rgba(252, 175, 193, 0.22);
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink);
+      color: #000;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quiz-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.15);
+    }
+
+    .quiz-opt.wrong {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.15);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-grad);
+      transition: width 0.35s ease;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .export-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+
+    .export-btn:hover {
+      border-color: var(--ice);
+      background: rgba(61, 117, 132, 0.25);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--accent-grad);
+      color: #000;
+      font-weight: 900;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi-box b {
+      display: block;
+      font-size: 18px;
+      color: var(--pink);
+    }
+
+    .kpi-box span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .friend-card, .saved-item, .stamp-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .friend-list, .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .friend-status {
+      font-size: 11.5px;
+      color: var(--ice);
+      margin-top: 2px;
+    }
+
+    .add-friend-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .text-input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--pink);
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stamp-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .stamp-card.locked {
+      opacity: 0.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #10141a;
+      color: var(--text);
+      border: 1px solid var(--pink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 99;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 880px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 12px 12px 80px;
+      }
+      .bottom-grid, .two-col, .kpi-row, .stamps-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">АВ</div>
+      <div>
+        <div class="brand-title">АВЕРО</div>
+        <div class="brand-sub">Атлас Ваших Ежедневных Радостей и Открытий • Москва</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab active" id="tabRoute" onclick="switchSection('route')">Маршрут</button>
+        <button class="nav-tab" id="tabProfile" onclick="switchSection('profile')">Личный кабинет</button>
+        <button class="nav-tab" id="tabFriends" onclick="switchSection('friends')">Друзья (<span id="friendCountBadge">3</span>)</button>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Режим отображения">
+        <button class="mode-btn active" id="btnMobileView" onclick="setViewportMode('mobile')">Смартфон</button>
+        <button class="mode-btn" id="btnDesktopView" onclick="setViewportMode('desktop')">Десктоп</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell mobile-preview" id="appShell">
+    <!-- SECTION 1: ROUTE & LIVE ADAPTATION -->
+    <div class="view-panel active" id="sectionRoute">
+      <section class="card">
+        <div class="section-label">
+          <span>1. Сценарий прогулки</span>
+          <span style="color: var(--pink);">GEO-MIND AI</span>
+        </div>
+        <div class="chips" id="scenarioChips">
+          <button class="chip scenario selected" data-scenario="arch">🏛 Тихий модерн и дворы</button>
+          <button class="chip scenario" data-scenario="coffee">☕ Спешелти и книжные</button>
+          <button class="chip scenario" data-scenario="date">✨ Свидание на закате</button>
+          <button class="chip scenario" data-scenario="rain">☔ Маршрут под крышей</button>
+        </div>
+
+        <div class="section-label" style="margin-top: 14px;">
+          <span>2. Теги интересов и атмосферы</span>
+          <span id="tagCount">4 выбрано</span>
+        </div>
+
+        <div class="tag-group-title">Архитектура и городская среда</div>
+        <div class="chips tag-pool">
+          <button class="chip selected" data-tag="Модерн и ар-деко">Модерн и ар-деко</button>
+          <button class="chip selected" data-tag="Дворы с плющом">Дворы с плющом</button>
+          <button class="chip" data-tag="Купеческие палаты">Купеческие палаты</button>
+          <button class="chip" data-tag="Смотровые точки">Смотровые точки</button>
+          <button class="chip" data-tag="Исторические переулки">Исторические переулки</button>
+          <button class="chip" data-tag="Сталинский ампир">Сталинский ампир</button>
+        </div>
+
+        <div class="tag-group-title">Еда, кофе и культура</div>
+        <div class="chips tag-pool">
+          <button class="chip selected" data-tag="Спешелти-кофе">Спешелти-кофе</button>
+          <button class="chip" data-tag="Букинисты и винил">Букинисты и винил</button>
+          <button class="chip" data-tag="Локальные пекарни">Локальные пекарни</button>
+          <button class="chip" data-tag="Камерные галереи">Камерные галереи</button>
+          <button class="chip" data-tag="Уличное искусство">Уличное искусство</button>
+          <button class="chip" data-tag="Авторские десерты">Авторские десерты</button>
+        </div>
+
+        <div class="tag-group-title">Формат и комфорт прогулки</div>
+        <div class="chips tag-pool">
+          <button class="chip selected" data-tag="Без толп">Без толп</button>
+          <button class="chip" data-tag="Дог-френдли">Дог-френдли</button>
+          <button class="chip" data-tag="Тихие скверы">Тихие скверы</button>
+          <button class="chip" data-tag="Фотогеничный свет">Фотогеничный свет</button>
+          <button class="chip" data-tag="Под крышей">Под крышей</button>
+          <button class="chip" data-tag="Для свидания">Для свидания</button>
+        </div>
+
+        <div class="filters-grid">
+          <div class="filter-box">
+            <label><span>Время</span><strong id="timeVal">2.5 ч</strong></label>
+            <input type="range" min="1" max="5" step="0.5" value="2.5" id="timeRange" oninput="updateFilters()" />
+          </div>
+          <div class="filter-box">
+            <label><span>Бюджет</span><strong id="budgetVal">1 500 ₽</strong></label>
+            <input type="range" min="0" max="5000" step="250" value="1500" id="budgetRange" oninput="updateFilters()" />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong style="font-size: 13px;">GEO-TOGETHER (компромисс компании)</strong>
+            <small id="groupHint">Режим для 1 человека • личный фокус</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="groupToggle" onchange="toggleGroupMode()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button class="primary-btn" onclick="rebuildRoute(true)">Пересобрать маршрут с GEO-MIND ✨</button>
+        <button class="secondary-btn" style="width: 100%; margin-top: 8px;" onclick="saveCurrentRouteToProfile()">Сохранить маршрут в личный кабинет</button>
+      </section>
+
+      <div class="workspace">
+        <!-- Detailed Realistic Vector City Map -->
+        <section class="card map-card">
+          <div class="map-overlay-top">
+            <div class="pill-stat">📍 <b id="districtName">Басманный и Чистые пруды</b></div>
+            <div class="pill-stat">🚶 <b id="routeMetrics">4.2 км • 2.5 ч • ~950 ₽</b></div>
+          </div>
+
+          <svg class="city-map" id="cityMapSvg" viewBox="0 0 760 360" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="cityGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+                <path d="M 38 0 L 0 0 0 38" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1" />
+              </pattern>
+            </defs>
+
+            <!-- Base Land & Urban Grid -->
+            <rect width="760" height="360" fill="#0d1319" />
+            <rect width="760" height="360" fill="url(#cityGrid)" />
+
+            <!-- Green Parks & Squares -->
+            <polygon points="515,45 595,52 608,118 525,112" fill="#132924" stroke="#1e4038" stroke-width="1" />
+            <polygon points="245,92 315,86 324,138 252,144" fill="#132924" stroke="#1e4038" stroke-width="1" />
+            <polygon points="555,205 635,200 645,252 562,258" fill="#132924" stroke="#1e4038" stroke-width="1" />
+            <!-- Chistye Prudy Water Pond -->
+            <path d="M 548,68 Q 574,64 584,96" fill="none" stroke="#1b4353" stroke-width="11" stroke-linecap="round" />
+
+            <!-- Moskva River & Yauza River -->
+            <path d="M -20,305 Q 180,262 365,294 T 780,268" fill="none" stroke="#173847" stroke-width="34" stroke-linecap="round" />
+            <path d="M -20,305 Q 180,262 365,294 T 780,268" fill="none" stroke="#224e61" stroke-width="2" stroke-dasharray="10 8" />
+            <path d="M 615,282 Q 645,215 695,150" fill="none" stroke="#173847" stroke-width="16" stroke-linecap="round" />
+
+            <!-- Urban Building Blocks (Quarter Footprints) -->
+            <g fill="#161e27" stroke="#222d3a" stroke-width="1">
+              <rect x="78" y="64" width="44" height="28" rx="3" />
+              <rect x="132" y="60" width="52" height="32" rx="3" />
+              <rect x="74" y="106" width="54" height="36" rx="3" />
+              <rect x="138" y="152" width="48" height="34" rx="3" />
+              <rect x="198" y="148" width="56" height="38" rx="3" />
+              <rect x="275" y="155" width="52" height="32" rx="3" />
+              <rect x="342" y="74" width="60" height="34" rx="3" />
+              <rect x="348" y="122" width="58" height="42" rx="3" />
+              <rect x="420" y="72" width="66" height="36" rx="3" />
+              <rect x="422" y="132" width="64" height="42" rx="3" />
+              <rect x="498" y="134" width="58" height="40" rx="3" />
+              <rect x="115" y="205" width="68" height="34" rx="3" />
+              <rect x="202" y="208" width="72" height="32" rx="3" />
+              <rect x="294" y="204" width="68" height="36" rx="3" />
+              <rect x="382" y="198" width="76" height="38" rx="3" />
+              <rect x="476" y="196" width="66" height="36" rx="3" />
+            </g>
+
+            <!-- Secondary Lanes & Alleys -->
+            <g fill="none" stroke="#242f3d" stroke-width="4.5" stroke-linecap="round">
+              <path d="M 130,52 L 135,248" />
+              <path d="M 192,48 L 196,252" />
+              <path d="M 266,54 L 272,250" />
+              <path d="M 334,46 L 340,254" />
+              <path d="M 412,44 L 416,252" />
+              <path d="M 490,46 L 494,248" />
+              <path d="M 65,100 L 660,96" />
+              <path d="M 62,194 L 665,188" />
+            </g>
+
+            <!-- Major Avenues & Boulevard Ring -->
+            <g fill="none" stroke="#314052" stroke-width="8" stroke-linecap="round">
+              <path d="M 55,146 L 685,142" />
+              <path d="M 160,28 Q 390,12 582,82 T 648,272" />
+              <path d="M 60,248 L 675,238" />
+            </g>
+            <!-- Boulevard Ring Dashed Centerline -->
+            <path d="M 160,28 Q 390,12 582,82 T 648,272" fill="none" stroke="rgba(137,184,191,0.32)" stroke-width="1.5" stroke-dasharray="6 6" />
+
+            <!-- Street & Landmark Labels -->
+            <g font-size="9.5" fill="#6f8094" font-weight="600" letter-spacing="0.4">
+              <text x="82" y="138">УЛ. МАРОСЕЙКА</text>
+              <text x="348" y="137">УЛ. ПОКРОВКА</text>
+              <text x="515" y="40">ЧИСТОПРУДНЫЙ Б-Р</text>
+              <text x="236" y="81">ИВАНОВСКАЯ ГОРКА</text>
+              <text x="150" y="242">УЛ. СОЛЯНКА</text>
+              <text x="230" y="308" fill="#4f8399">МОСКВА-РЕКА</text>
+            </g>
+
+            <!-- Metro Stations -->
+            <g font-size="9" font-weight="800">
+              <circle cx="112" cy="146" r="7" fill="#7c3aed" />
+              <text x="112" y="149" text-anchor="middle" fill="#fff">М</text>
+              <text x="123" y="159" fill="#9aa6b5">Китай-город</text>
+
+              <circle cx="526" cy="84" r="7" fill="#dc2626" />
+              <text x="526" y="87" text-anchor="middle" fill="#fff">М</text>
+              <text x="537" y="87" fill="#9aa6b5">Чистые пруды</text>
+            </g>
+
+            <!-- Zoomable Route Layer -->
+            <g id="mapZoomLayer">
+              <!-- Walking Path Shadow & Route Line -->
+              <polyline id="routePolylineBg" points="155,168 286,114 438,144 568,94" fill="none" stroke="rgba(252, 175, 193, 0.22)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline id="routePolyline" points="155,168 286,114 438,144 568,94" fill="none" stroke="#FCAFC1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" />
+
+              <!-- Walking Time Labels Between Stops -->
+              <g id="legLabels"></g>
+
+              <!-- Map Pins -->
+              <g id="mapPins"></g>
+            </g>
+          </svg>
+
+          <div class="map-legend">
+            <span><i class="legend-dot" style="background:#FCAFC1;"></i>Активная точка</span>
+            <span><i class="legend-dot" style="background:#3D7584;"></i>Маршрут</span>
+            <span><i class="legend-dot" style="background:#1e4038;"></i>Скверы</span>
+          </div>
+
+          <div class="map-controls">
+            <button class="map-ctrl-btn" title="Приблизить" onclick="zoomMap(0.15)">+</button>
+            <button class="map-ctrl-btn" title="Отдалить" onclick="zoomMap(-0.15)">−</button>
+            <button class="map-ctrl-btn" title="Сбросить масштаб" style="font-size:12px;" onclick="resetMapZoom()">⟲</button>
+          </div>
+        </section>
+
+        <div class="ai-banner">
+          <div class="ai-dot"></div>
+          <div id="aiStatusText">
+            <strong>GEO-MIND активен:</strong> маршрут сбалансирован под ваши теги. Нажмите <b>«👎 Не моё»</b> на любой точке — алгоритм мгновенно заменит её прямо во время прогулки.
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="section-label">
+            <span>3. Маршрут и живая адаптация</span>
+            <span style="color: var(--pink);">4 точки</span>
+          </div>
+          <div class="stops-list" id="stopsList"></div>
+        </section>
+
+        <div class="bottom-grid">
+          <section class="card">
+            <div class="section-label">
+              <span>4. Аудиогид и мини-квиз</span>
+              <span style="color: var(--ice);" id="audioStopLabel">Точка 1</span>
+            </div>
+            <div class="audio-bar">
+              <button class="play-btn" id="playAudioBtn" onclick="toggleAudio()">▶</button>
+              <div>
+                <div style="font-size: 13px; font-weight: 700;" id="audioTitle">Особняк-сказка в Армянском переулке</div>
+                <div style="font-size: 11.5px; color: var(--muted);" id="audioSub">Озвучка 01:15 • Архитектура и детали фасада</div>
+              </div>
+            </div>
+
+            <div class="quiz-box">
+              <div style="font-size: 12.5px; font-weight: 700;" id="quizQuestion"></div>
+              <div class="quiz-options" id="quizOptions"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-label">
+              <span>5. Исследование и экспорт</span>
+              <span style="color: var(--pink);" id="xpBadge">340 XP • Уровень 3</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12.5px;">
+              <span>Изучено: Басманный район</span>
+              <strong id="explorePct">42%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="exploreFill" style="width: 42%;"></div>
+            </div>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+              🏆 Комбо «Архитектурный детектив»: 3/4 точек открыто (+100 XP за финиш)
+            </div>
+
+            <div class="section-label" style="margin-top: 8px;">
+              <span>Выгрузить трек в навигатор</span>
+            </div>
+            <div class="export-grid">
+              <a class="export-btn" href="https://yandex.ru/maps/?rtext=55.7585,37.6382~55.7614,37.6448~55.7568,37.6512" target="_blank" rel="noopener">Яндекс Карты ↗</a>
+              <a class="export-btn" href="https://2gis.ru/moscow" target="_blank" rel="noopener">2ГИС ↗</a>
+              <button class="export-btn" onclick="copyShareLink()">Скопировать ссылку</button>
+              <button class="export-btn" onclick="triggerSurprise()">✨ GEO-SURPRISE</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: PERSONAL CABINET -->
+    <div class="single-col-view" id="sectionProfile">
+      <section class="card">
+        <div class="profile-header">
+          <div class="profile-identity">
+            <div class="avatar">МА</div>
+            <div>
+              <h2 style="font-size: 19px;">Милен • Исследователь Москвы</h2>
+              <div style="font-size: 12.5px; color: var(--muted);">Тариф: <b>АВЕРО+ (490 ₽/мес)</b> • Подписка активна • Город: Москва</div>
+            </div>
+          </div>
+          <button class="secondary-btn" onclick="switchSection('route')">← К маршруту</button>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <b id="profXp">340 XP</b>
+            <span>Опыт и уровень 3</span>
+          </div>
+          <div class="kpi-box">
+            <b id="profRoutesCount">2</b>
+            <span>Сохранённых маршрутов</span>
+          </div>
+          <div class="kpi-box">
+            <b id="profDistance">18.4 км</b>
+            <span>Пройдено в квесте недели</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <div class="section-label">
+            <span>Сохранённые маршруты и закладки</span>
+            <span style="color: var(--pink);" id="savedBadge">2</span>
+          </div>
+          <div class="saved-list" id="savedRoutesList"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-label">
+            <span>Коллекционные штампы и квесты</span>
+            <span style="color: var(--ice);">2 / 4 открыто</span>
+          </div>
+          <div class="stamps-grid" id="stampsGrid"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SECTION 3: FRIENDS & GEO-TOGETHER -->
+    <div class="single-col-view" id="sectionFriends">
+      <section class="card">
+        <div class="section-label">
+          <span>Друзья и совместные прогулки</span>
+          <span style="color: var(--pink);">GEO-TOGETHER</span>
+        </div>
+        <p style="font-size: 13px; color: var(--muted);">
+          Приглашайте друзей в общий маршрут: ИИ учитывает теги каждого участника, выравнивает бюджет и подбирает точки без долгих споров.
+        </p>
+
+        <div class="add-friend-row">
+          <input type="text" class="text-input" id="newFriendInput" placeholder="Имя или @ник друга (например, @katya_arch)" />
+          <button class="primary-btn" style="width: auto; margin-top: 0; padding: 9px 16px;" onclick="addFriend()">Добавить</button>
+        </div>
+
+        <div class="friend-list" id="friendsList"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-label">
+          <span>Совместный компромисс на сегодня</span>
+          <span style="color: var(--ice);">3 участника</span>
+        </div>
+        <div class="ai-banner" style="margin-bottom: 12px;">
+          <div class="ai-dot"></div>
+          <div id="togetherSummary">
+            <strong>Общий вектор:</strong> «Модерн и ар-деко» + «Спешелти-кофе» + «Без толп» • Комфортный бюджет до 1 500 ₽ на человека • Темп прогулки: спокойный (2.5 ч).
+          </div>
+        </div>
+        <button class="primary-btn" style="margin-top: 0;" onclick="applyGroupRouteToMap()">Применить компромиссный маршрут и открыть карту →</button>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCENARIOS = {
+      arch: {
+        district: "Басманный и Чистые пруды",
+        metrics: "4.2 км • 2.5 ч • ~950 ₽",
+        stops: [
+          {
+            id: "s1",
+            title: "Доходный дом с майоликой и грифонами",
+            area: "Армянский пер., 7",
+            walkNext: "9 мин",
+            cost: "0 ₽",
+            duration: "25 мин",
+            coords: [155, 168],
+            desc: "Тихий переулок в двух шагах от Маросейки: керамическое панно, кованые решётки и закрытый от шума внутренний двор.",
+            tags: ["Модерн и ар-деко", "Без толп", "Исторические переулки"],
+            audio: "Особняк-сказка в Армянском переулке",
+            quiz: {
+              q: "Какой материал использован в верхнем фризе этого доходного дома?",
+              opts: ["Абрамцевская майолика", "Белый каррарский мрамор", "Литой чугун"],
+              ans: 0
+            }
+          },
+          {
+            id: "s2",
+            title: "Морозовский сад и терраса с плющом",
+            area: "Большой Трёхсвятительский пер., 1",
+            walkNext: "11 мин",
+            cost: "0 ₽",
+            duration: "30 мин",
+            coords: [286, 114],
+            desc: "Многоуровневый камерный сад на склоне Ивановской горки с панорамой на старые крыши и тихими скамейками.",
+            tags: ["Дворы с плющом", "Смотровые точки", "Тихие скверы"],
+            audio: "Тайный сад на Ивановской горке",
+            quiz: {
+              q: "На каком историческом холме Москвы расположен Морозовский сад?",
+              opts: ["Воробьёвы горы", "Ивановская горка", "Таганский холм"],
+              ans: 1
+            }
+          },
+          {
+            id: "s3",
+            title: "Кофейня в сводчатых палатах XVII века",
+            area: "Покровка, 17с1",
+            walkNext: "8 мин",
+            cost: "550 ₽",
+            duration: "40 мин",
+            coords: [438, 144],
+            desc: "Фильтр-кофе из Эфиопии и кардамоновые булочки под историческими кирпичными сводами с локальными зинами.",
+            tags: ["Спешелти-кофе", "Купеческие палаты", "Букинисты и винил"],
+            audio: "Как купеческие палаты стали городской гостиной",
+            quiz: {
+              q: "К какому веку относятся белокаменные основания этих палат?",
+              opts: ["XVII век", "XIX век", "XX век"],
+              ans: 0
+            }
+          },
+          {
+            id: "s4",
+            title: "Двор-колодец с винтажной оранжереей",
+            area: "Чистопрудный б-р, 12",
+            walkNext: "",
+            cost: "400 ₽",
+            duration: "35 мин",
+            coords: [568, 94],
+            desc: "Финальная точка маршрута: камерный дворик, где жители разбили мини-сад, и лавка с редкими открытками Москвы.",
+            tags: ["Дворы с плющом", "Без толп", "Фотогеничный свет"],
+            audio: "Истории жителей Чистопрудного бульвара",
+            quiz: {
+              q: "Что находилось на месте Чистых прудов до начала XVIII века?",
+              opts: ["Поганые пруды", "Царский зверинец", "Соляные склады"],
+              ans: 0
+            }
+          }
+        ]
+      },
+      coffee: {
+        district: "Китай-город и Солянка",
+        metrics: "3.6 км • 2.0 ч • ~1 400 ₽",
+        stops: [
+          {
+            id: "c1",
+            title: "Микрообжарня в Подкопаевском переулке",
+            area: "Подкопаевский пер., 4",
+            walkNext: "10 мин",
+            cost: "450 ₽",
+            duration: "35 мин",
+            coords: [165, 204],
+            desc: "Авторская воронка V60 и вид на старинный храм в тихом переулке.",
+            tags: ["Спешелти-кофе", "Без толп", "Локальные пекарни"],
+            audio: "Кофейная карта старого Китай-города",
+            quiz: {
+              q: "Какой способ заваривания лучше раскрывает кислотность моносорта?",
+              opts: ["Воронка V60", "Турка на песке", "Френч-пресс"],
+              ans: 0
+            }
+          },
+          {
+            id: "c2",
+            title: "Независимый книжный и букинист",
+            area: "Хохловский пер., 7–9",
+            walkNext: "9 мин",
+            cost: "600 ₽",
+            duration: "40 мин",
+            coords: [312, 134],
+            desc: "Редкие книги по урбанистике, архитектуре и искусству в историческом дворе палатного комплекса.",
+            tags: ["Букинисты и винил", "Купеческие палаты"],
+            audio: "Хохловская площадь и палаты Украинцева",
+            quiz: {
+              q: "Кто владел палатами в Хохловском переулке в конце XVII века?",
+              opts: ["Думный дьяк Емельян Украинцев", "Граф Шереметев", "Купец Савва Морозов"],
+              ans: 0
+            }
+          },
+          {
+            id: "c3",
+            title: "Музыкальный двор и виниловый корнер",
+            area: "Солянка, 1/2",
+            walkNext: "7 мин",
+            cost: "350 ₽",
+            duration: "30 мин",
+            coords: [466, 192],
+            desc: "Скрытые подворотни Соляного дома с прослушиванием пластинок и уличной графикой.",
+            tags: ["Букинисты и винил", "Уличное искусство"],
+            audio: "Лабиринты Соляного двора",
+            quiz: {
+              q: "Для хранения какого продукта были построены подвалы дома на Солянке?",
+              opts: ["Соли", "Пороха", "Зерна"],
+              ans: 0
+            }
+          },
+          {
+            id: "c4",
+            title: "Смотровая у Высотки на Котельнической",
+            area: "Устьинский сквер",
+            walkNext: "",
+            cost: "0 ₽",
+            duration: "25 мин",
+            coords: [602, 232],
+            desc: "Вид на слияние Яузы и Москвы-реки с лучшим ракурсом на сталинский ампир.",
+            tags: ["Смотровые точки", "Сталинский ампир", "Дог-френдли"],
+            audio: "Архитектура слияния двух рек",
+            quiz: {
+              q: "Какая река впадает в Москву-реку у Устьинского моста?",
+              opts: ["Яуза", "Неглинная", "Сетунь"],
+              ans: 0
+            }
+          }
+        ]
+      },
+      date: {
+        district: "Патриаршие и Тверской бульвар",
+        metrics: "3.9 км • 2.5 ч • ~2 200 ₽",
+        stops: [
+          {
+            id: "d1",
+            title: "Особняк Шехтеля в Ермолаевском",
+            area: "Ермолаевский пер., 28",
+            walkNext: "8 мин",
+            cost: "0 ₽",
+            duration: "25 мин",
+            coords: [148, 96],
+            desc: "Готические башенки, асимметрия и вечерняя подсветка одного из самых романтичных домов Москвы.",
+            tags: ["Модерн и ар-деко", "Для свидания", "Фотогеничный свет"],
+            audio: "Собственный дом Фёдора Шехтеля",
+            quiz: {
+              q: "Какой архитектор построил этот особняк для своей семьи?",
+              opts: ["Фёдор Шехтель", "Лев Кекушев", "Константин Мельников"],
+              ans: 0
+            }
+          },
+          {
+            id: "d2",
+            title: "Камерная кондитерская с авторскими десертами",
+            area: "Малая Бронная, 24",
+            walkNext: "10 мин",
+            cost: "1 200 ₽",
+            duration: "45 мин",
+            coords: [298, 128],
+            desc: "Столик у панорамного окна с видом на огни вечернего бульвара.",
+            tags: ["Авторские десерты", "Спешелти-кофе", "Для свидания"],
+            audio: "Вечерняя жизнь Бронных улиц",
+            quiz: {
+              q: "Чем исторически занимались жители Бронной слободы?",
+              opts: ["Изготовлением доспехов и оружия", "Ткачеством", "Гончарным делом"],
+              ans: 0
+            }
+          },
+          {
+            id: "d3",
+            title: "Тихая аллея Тверского бульвара",
+            area: "Тверской б-р, 14",
+            walkNext: "9 мин",
+            cost: "0 ₽",
+            duration: "30 мин",
+            coords: [446, 102],
+            desc: "Старейший бульвар города с вековыми липами и уютными фонарями.",
+            tags: ["Тихие скверы", "Дог-френдли"],
+            audio: "История первого бульвара Москвы",
+            quiz: {
+              q: "В каком году был разбит Тверской бульвар?",
+              opts: ["1796", "1812", "1905"],
+              ans: 0
+            }
+          },
+          {
+            id: "d4",
+            title: "Панорамная галерея на закате",
+            area: "Леонтьевский пер., 18",
+            walkNext: "",
+            cost: "1 000 ₽",
+            duration: "40 мин",
+            coords: [584, 144],
+            desc: "Небольшая выставка современной графики и открытая лоджия с видом на центр.",
+            tags: ["Камерные галереи", "Смотровые точки", "Для свидания"],
+            audio: "Переулки дипломатов и художников",
+            quiz: {
+              q: "Какой стиль преобладает в застройке Леонтьевского переулка?",
+              opts: ["Эклектика и модерн", "Конструктивизм", "Брутализм"],
+              ans: 0
+            }
+          }
+        ]
+      },
+      rain: {
+        district: "Кузнецкий Мост и Петровка (под крышей)",
+        metrics: "2.8 км • 2.0 ч • ~1 300 ₽",
+        stops: [
+          {
+            id: "r1",
+            title: "Стеклянный свод Петровского пассажа",
+            area: "Петровка, 10",
+            walkNext: "7 мин",
+            cost: "0 ₽",
+            duration: "30 мин",
+            coords: [172, 108],
+            desc: "Инженерный шедевр Владимира Шухова — прогулка под прозрачным куполом в любую непогоду.",
+            tags: ["Под крышей", "Модерн и ар-деко"],
+            audio: "Стеклянные перекрытия инженера Шухова",
+            quiz: {
+              q: "Кто спроектировал светопрозрачные своды Петровского пассажа?",
+              opts: ["Владимир Шухов", "Алексей Щусев", "Иван Жолтовский"],
+              ans: 0
+            }
+          },
+          {
+            id: "r2",
+            title: "Арт-пространство и дизайн-маркет",
+            area: "Кузнецкий Мост, 20",
+            walkNext: "8 мин",
+            cost: "500 ₽",
+            duration: "40 мин",
+            coords: [328, 142],
+            desc: "Крытые галереи с работами локальных иллюстраторов, керамикой и тёплым освещением.",
+            tags: ["Под крышей", "Камерные галереи", "Уличное искусство"],
+            audio: "Модный квартал Кузнецкого Моста",
+            quiz: {
+              q: "Через какую реку был перекинут исторический Кузнецкий мост?",
+              opts: ["Неглинная", "Яуза", "Пресня"],
+              ans: 0
+            }
+          },
+          {
+            id: "r3",
+            title: "Камерный зал с винилом и какао",
+            area: "Рождественка, 6/9",
+            walkNext: "6 мин",
+            cost: "800 ₽",
+            duration: "45 мин",
+            coords: [478, 120],
+            desc: "Уютная комната с тёплой акустикой, редкими пластинками и горячим шоколадом.",
+            tags: ["Под крышей", "Спешелти-кофе", "Букинисты и винил"],
+            audio: "Архитектурные тайны Рождественки",
+            quiz: {
+              q: "Какой профильный архитектурный вуз находится на улице Рождественка?",
+              opts: ["МАРХИ", "МГСУ", "МГУ"],
+              ans: 0
+            }
+          },
+          {
+            id: "r4",
+            title: "Крытая галерея Центрального рынка",
+            area: "Рождественский б-р, 1",
+            walkNext: "",
+            cost: "0 ₽",
+            duration: "25 мин",
+            coords: [604, 166],
+            desc: "Тёплый атриум со стеклянной крышей и панорамой на бульварное кольцо.",
+            tags: ["Под крышей", "Без толп", "Локальные пекарни"],
+            audio: "Бульварное кольцо в дождливый день",
+            quiz: {
+              q: "На месте каких укреплений появилось Бульварное кольцо?",
+              opts: ["Белого города", "Земляного города", "Китайгородской стены"],
+              ans: 0
+            }
+          }
+        ]
+      }
+    };
+
+    const ALTERNATIVE_STOPS = [
+      {
+        id: "alt1",
+        title: "Скрытый дворик с винтовой лестницей",
+        area: "Кривоколенный пер., 10",
+        walkNext: "8 мин",
+        cost: "0 ₽",
+        duration: "25 мин",
+        coords: [255, 168],
+        desc: "Заменено GEO-MIND: менее людная локация с выразительной кирпичной кладкой и тихой кофейней на углу.",
+        tags: ["Исторические переулки", "Без толп"],
+        audio: "Загадки Кривоколенного переулка",
+        quiz: {
+          q: "Почему Кривоколенный переулок получил такое название?",
+          opts: ["Из-за резких изгибов («колен»)", "По фамилии купца", "По ремеслу кузнецов"],
+          ans: 0
+        }
+      },
+      {
+        id: "alt2",
+        title: "Оранжерея и лавка ботанических гравюр",
+        area: "Малый Харитоньевский пер., 6",
+        walkNext: "9 мин",
+        cost: "350 ₽",
+        duration: "30 мин",
+        coords: [398, 112],
+        desc: "Заменено GEO-MIND: камерное зелёное пространство с редкими растениями и тихой зоной отдыха.",
+        tags: ["Дворы с плющом", "Камерные галереи"],
+        audio: "Юсуповский дворец и Харитоньевские переулки",
+        quiz: {
+          q: "Какой княжеский род владел палатами в Большом Харитоньевском переулке?",
+          opts: ["Юсуповы", "Голицыны", "Долгоруковы"],
+          ans: 0
+        }
+      }
+    ];
+
+    let currentScenario = "arch";
+    let activeStops = JSON.parse(JSON.stringify(SCENARIOS.arch.stops));
+    let selectedStopIndex = 0;
+    let xp = 340;
+    let explorePct = 42;
+    let isPlaying = false;
+    let altCursor = 0;
+    let mapScale = 1;
+
+    let savedRoutes = [
+      { title: "Тихий модерн и дворы", district: "Басманный и Чистые пруды", meta: "4.2 км • 2.5 ч" },
+      { title: "Спешелти и книжные", district: "Китай-город и Солянка", meta: "3.6 км • 2.0 ч" }
+    ];
+
+    const stamps = [
+      { title: "Знаток модерна", desc: "3 точки с майоликой и фасадами", unlocked: true },
+      { title: "Кофейный следопыт", desc: "2 спешелти-кофейни в маршруте", unlocked: true },
+      { title: "Душа компании", desc: "Прогулка в режиме GEO-TOGETHER", unlocked: false },
+      { title: "Марафонец района", desc: "50% открытий в Басманном", unlocked: false }
+    ];
+
+    let friends = [
+      { name: "Екатерина Лебедь", handle: "@katya_geo", status: "Готова гулять • Тег: Модерн и дворы", included: true },
+      { name: "Анжелика Ярошенко", handle: "@lika_urb", status: "На связи • Тег: Спешелти-кофе", included: true },
+      { name: "Мария Кудинова", handle: "@masha_design", status: "В центре Москвы • Тег: Без толп", included: true }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function zoomMap(delta) {
+      mapScale = Math.min(1.6, Math.max(0.85, +(mapScale + delta).toFixed(2)));
+      const layer = document.getElementById("mapZoomLayer");
+      const cx = 380, cy = 150;
+      layer.setAttribute("transform", `translate(${cx * (1 - mapScale)}, ${cy * (1 - mapScale)}) scale(${mapScale})`);
+    }
+
+    function resetMapZoom() {
+      mapScale = 1;
+      document.getElementById("mapZoomLayer").removeAttribute("transform");
+    }
+
+    function switchSection(sec) {
+      document.getElementById("tabRoute").classList.toggle("active", sec === "route");
+      document.getElementById("tabProfile").classList.toggle("active", sec === "profile");
+      document.getElementById("tabFriends").classList.toggle("active", sec === "friends");
+
+      document.getElementById("sectionRoute").classList.toggle("active", sec === "route");
+      document.getElementById("sectionProfile").classList.toggle("active", sec === "profile");
+      document.getElementById("sectionFriends").classList.toggle("active", sec === "friends");
+
+      if (sec === "profile") renderProfile();
+      if (sec === "friends") renderFriends();
+    }
+
+    function setViewportMode(mode) {
+      const shell = document.getElementById("appShell");
+      document.getElementById("btnMobileView").classList.toggle("active", mode === "mobile");
+      document.getElementById("btnDesktopView").classList.toggle("active", mode === "desktop");
+      shell.classList.toggle("mobile-preview", mode === "mobile");
+    }
+
+    document.querySelectorAll("#scenarioChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#scenarioChips .chip").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        currentScenario = btn.dataset.scenario;
+        rebuildRoute(false);
+      });
+    });
+
+    document.querySelectorAll(".tag-pool .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("selected");
+        const count = document.querySelectorAll(".tag-pool .chip.selected").length;
+        document.getElementById("tagCount").textContent = `${count} выбрано`;
+        document.getElementById("aiStatusText").innerHTML =
+          `<strong>GEO-MIND обновил веса:</strong> учтено тегов — <b>${count}</b>. Нажмите «Пересобрать маршрут» или оцените текущие точки.`;
+      });
+    });
+
+    function updateFilters() {
+      const t = document.getElementById("timeRange").value;
+      const b = Number(document.getElementById("budgetRange").value).toLocaleString("ru-RU");
+      document.getElementById("timeVal").textContent = `${t} ч`;
+      document.getElementById("budgetVal").textContent = `${b} ₽`;
+      document.getElementById("routeMetrics").textContent = `${(t * 1.6).toFixed(1)} км • ${t} ч • до ${b} ₽`;
+    }
+
+    function toggleGroupMode() {
+      const on = document.getElementById("groupToggle").checked;
+      const activeFriends = friends.filter(f => f.included).length;
+      document.getElementById("groupHint").textContent = on
+        ? `Группа (${activeFriends + 1} чел.) • компромисс по тегам и бюджету`
+        : "Режим для 1 человека • личный фокус";
+      document.getElementById("aiStatusText").innerHTML = on
+        ? `<strong>GEO-TOGETHER включён:</strong> согласованы вкусы (${activeFriends + 1} участника) без компромиссов по атмосфере.`
+        : "<strong>GEO-MIND активен:</strong> маршрут настроен под ваш личный профиль.";
+      showToast(on ? "Включён групповой компромисс GEO-TOGETHER" : "Возврат в персональный режим");
+    }
+
+    function rebuildRoute(notify) {
+      activeStops = JSON.parse(JSON.stringify(SCENARIOS[currentScenario].stops));
+      selectedStopIndex = 0;
+      document.getElementById("districtName").textContent = SCENARIOS[currentScenario].district;
+      document.getElementById("routeMetrics").textContent = SCENARIOS[currentScenario].metrics;
+      renderAll();
+      if (notify) {
+        showToast("Маршрут перестроен под выбранные теги и фильтры ✨");
+      }
+    }
+
+    function renderMap() {
+      const pinsGroup = document.getElementById("mapPins");
+      const legLabels = document.getElementById("legLabels");
+      const poly = document.getElementById("routePolyline");
+      const polyBg = document.getElementById("routePolylineBg");
+
+      pinsGroup.innerHTML = "";
+      legLabels.innerHTML = "";
+
+      const pts = activeStops.map(s => s.coords.join(",")).join(" ");
+      poly.setAttribute("points", pts);
+      polyBg.setAttribute("points", pts);
+
+      // Leg walking time badges
+      for (let i = 0; i < activeStops.length - 1; i++) {
+        const [x1, y1] = activeStops[i].coords;
+        const [x2, y2] = activeStops[i + 1].coords;
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2 - 8;
+        const walk = activeStops[i].walkNext || "8 мин";
+
+        const badge = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        badge.innerHTML = `
+          <rect x="${mx - 22}" y="${my - 9}" width="44" height="16" rx="8" fill="#0d1319" stroke="rgba(252,175,193,0.45)" stroke-width="1" />
+          <text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FCAFC1">${walk}</text>
+        `;
+        legLabels.appendChild(badge);
+      }
+
+      // Numbered Pins + Callout Tag for Selected Stop
+      activeStops.forEach((stop, idx) => {
+        const [x, y] = stop.coords;
+        const isSel = idx === selectedStopIndex;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "map-node");
+        g.onclick = () => selectStop(idx);
+
+        const shortName = stop.title.length > 24 ? stop.title.slice(0, 22) + "…" : stop.title;
+        const labelHtml = isSel
+          ? `<rect x="${Math.min(560, Math.max(12, x - 72))}" y="${y - 36}" width="144" height="19" rx="9" fill="#FCAFC1" />
+             <text x="${Math.min(632, Math.max(84, x))}" y="${y - 23}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#07090c">${shortName}</text>`
+          : "";
+
+        g.innerHTML = `
+          ${labelHtml}
+          <circle class="pulse" cx="${x}" cy="${y}" r="${isSel ? 18 : 12}" fill="${isSel ? 'rgba(252,175,193,0.32)' : 'rgba(61,117,132,0.35)'}" />
+          <circle cx="${x}" cy="${y}" r="11" fill="${isSel ? '#FCAFC1' : '#3D7584'}" stroke="#07090c" stroke-width="2.5" />
+          <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="${isSel ? '#000' : '#fff'}">${idx + 1}</text>
+        `;
+        pinsGroup.appendChild(g);
+      });
+    }
+
+    function renderStops() {
+      const container = document.getElementById("stopsList");
+      container.innerHTML = "";
+      activeStops.forEach((stop, idx) => {
+        const div = document.createElement("div");
+        div.className = `stop-card ${idx === selectedStopIndex ? "active-stop" : ""}`;
+        div.onclick = (e) => {
+          if (!e.target.closest("button")) selectStop(idx);
+        };
+
+        div.innerHTML = `
+          <div>
+            <div class="stop-title"><span class="stop-num">${idx + 1}</span>${stop.title}</div>
+            <div class="stop-meta">${stop.area} • ${stop.duration} • ${stop.cost}</div>
+          </div>
+          <div class="stop-desc">${stop.desc}</div>
+          <div class="stop-tags">
+            ${stop.tags.map(t => `<span class="mini-tag">${t}</span>`).join("")}
+          </div>
+          <div class="reactions">
+            <button class="react-btn ${stop.liked ? "liked" : ""}" onclick="reactStop(${idx}, 'like')">👍 Понравилось</button>
+            <button class="react-btn" onclick="reactStop(${idx}, 'dislike')">👎 Не моё (заменить)</button>
+            <button class="react-btn ${stop.surprised ? "surprised" : ""}" onclick="reactStop(${idx}, 'surprise')">✨ Удивило</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function selectStop(idx) {
+      selectedStopIndex = idx;
+      renderMap();
+      renderStops();
+      renderAudioAndQuiz();
+    }
+
+    function reactStop(idx, type) {
+      if (type === "like") {
+        activeStops[idx].liked = !activeStops[idx].liked;
+        addProgress(15, 2);
+        document.getElementById("aiStatusText").innerHTML =
+          `<strong>GEO-MIND запомнил вкус:</strong> усиливаем похожие места рядом с точкой «${activeStops[idx].title}».`;
+        showToast("Реакция учтена (+15 XP)");
+        renderStops();
+      } else if (type === "surprise") {
+        activeStops[idx].surprised = !activeStops[idx].surprised;
+        addProgress(25, 3);
+        document.getElementById("aiStatusText").innerHTML =
+          `<strong>Инсайт зафиксирован:</strong> добавим ещё один нетуристический объект в этом районе.`;
+        showToast("Отмечено как открытие (+25 XP)");
+        renderStops();
+      } else if (type === "dislike") {
+        const replacement = JSON.parse(JSON.stringify(ALTERNATIVE_STOPS[altCursor % ALTERNATIVE_STOPS.length]));
+        altCursor++;
+        activeStops[idx] = replacement;
+        selectedStopIndex = idx;
+        document.getElementById("aiStatusText").innerHTML =
+          `<strong>Маршрут перестроен на ходу:</strong> точка заменена на «${replacement.title}» без потери темпа прогулки.`;
+        showToast("Точка заменена на новую локацию ✨");
+        renderAll();
+      }
+    }
+
+    function triggerSurprise() {
+      const idx = activeStops.length - 1;
+      const replacement = JSON.parse(JSON.stringify(ALTERNATIVE_STOPS[(altCursor + 1) % ALTERNATIVE_STOPS.length]));
+      altCursor++;
+      activeStops[idx] = replacement;
+      selectedStopIndex = idx;
+      addProgress(30, 4);
+      document.getElementById("aiStatusText").innerHTML =
+        `<strong>GEO-SURPRISE сработал:</strong> в финал добавлена секретная точка «${replacement.title}».`;
+      showToast("Добавлен контролируемый сюрприз (+30 XP)");
+      renderAll();
+    }
+
+    function renderAudioAndQuiz() {
+      const stop = activeStops[selectedStopIndex];
+      document.getElementById("audioStopLabel").textContent = `Точка ${selectedStopIndex + 1}`;
+      document.getElementById("audioTitle").textContent = stop.audio;
+      document.getElementById("quizQuestion").textContent = stop.quiz.q;
+
+      const qBox = document.getElementById("quizOptions");
+      qBox.innerHTML = "";
+      stop.quiz.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (i === stop.quiz.ans) {
+            btn.classList.add("correct");
+            addProgress(40, 5);
+            showToast("Верно! +40 XP и +5% к изучению района");
+          } else {
+            btn.classList.add("wrong");
+            showToast("Попробуйте другой вариант подсказки");
+          }
+        };
+        qBox.appendChild(btn);
+      });
+    }
+
+    function toggleAudio() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById("playAudioBtn");
+      btn.textContent = isPlaying ? "❚❚" : "▶";
+      document.getElementById("audioSub").textContent = isPlaying
+        ? "Воспроизводится аудиогид АВЕРО • 00:18 / 01:15"
+        : "Озвучка 01:15 • Архитектура и детали фасада";
+      if (isPlaying) showToast("Аудиогид запущен");
+    }
+
+    function addProgress(xpGain, pctGain) {
+      xp += xpGain;
+      explorePct = Math.min(100, explorePct + pctGain);
+      const lvl = Math.floor(xp / 120) + 1;
+      document.getElementById("xpBadge").textContent = `${xp} XP • Уровень ${lvl}`;
+      document.getElementById("explorePct").textContent = `${explorePct}%`;
+      document.getElementById("exploreFill").style.width = `${explorePct}%`;
+      document.getElementById("profXp").textContent = `${xp} XP`;
+    }
+
+    function saveCurrentRouteToProfile() {
+      const scenarioBtn = document.querySelector("#scenarioChips .chip.selected");
+      const title = scenarioBtn ? scenarioBtn.textContent.replace(/^[^\s]+\s/, "") : "Маршрут АВЕРО";
+      const district = document.getElementById("districtName").textContent;
+      const meta = document.getElementById("routeMetrics").textContent.split("•").slice(0, 2).join("•").trim();
+      savedRoutes.unshift({ title, district, meta });
+      document.getElementById("profRoutesCount").textContent = String(savedRoutes.length);
+      document.getElementById("savedBadge").textContent = String(savedRoutes.length);
+      showToast("Маршрут сохранён в личном кабинете");
+    }
+
+    function renderProfile() {
+      const list = document.getElementById("savedRoutesList");
+      list.innerHTML = "";
+      savedRoutes.forEach(r => {
+        const el = document.createElement("div");
+        el.className = "saved-item";
+        el.innerHTML = `
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700;">${r.title}</div>
+            <div style="font-size: 11.5px; color: var(--muted);">${r.district} • ${r.meta}</div>
+          </div>
+          <button class="secondary-btn" onclick="switchSection('route')">Открыть</button>
+        `;
+        list.appendChild(el);
+      });
+
+      const sGrid = document.getElementById("stampsGrid");
+      sGrid.innerHTML = "";
+      stamps.forEach(st => {
+        const el = document.createElement("div");
+        el.className = `stamp-card ${st.unlocked ? "" : "locked"}`;
+        el.innerHTML = `
+          <div style="font-size: 13px; font-weight: 700; color: ${st.unlocked ? "var(--pink)" : "var(--muted)"};">
+            ${st.unlocked ? "✦ " : "🔒 "}${st.title}
+          </div>
+          <div style="font-size: 11.5px; color: var(--muted); margin-top: 3px;">${st.desc}</div>
+        `;
+        sGrid.appendChild(el);
+      });
+    }
+
+    function addFriend() {
+      const input = document.getElementById("newFriendInput");
+      const raw = input.value.trim();
+      if (!raw) {
+        showToast("Введите имя или @ник друга");
+        return;
+      }
+      const handle = raw.startsWith("@") ? raw : `@${raw.toLowerCase().replace(/\s+/g, "_")}`;
+      friends.push({
+        name: raw.startsWith("@") ? raw.slice(1) : raw,
+        handle,
+        status: "Добавлен в группу • Готов к прогулке",
+        included: true
+      });
+      input.value = "";
+      document.getElementById("friendCountBadge").textContent = String(friends.length);
+      renderFriends();
+      showToast(`Друг ${handle} добавлен`);
+    }
+
+    function toggleFriendIncluded(idx) {
+      friends[idx].included = !friends[idx].included;
+      renderFriends();
+    }
+
+    function applyGroupRouteToMap() {
+      document.getElementById("groupToggle").checked = true;
+      toggleGroupMode();
+      switchSection("route");
+    }
+
+    function renderFriends() {
+      const list = document.getElementById("friendsList");
+      list.innerHTML = "";
+      friends.forEach((f, idx) => {
+        const el = document.createElement("div");
+        el.className = "friend-card";
+        el.innerHTML = `
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700;">${f.name} <span style="color: var(--muted); font-weight: 400; font-size: 12px;">${f.handle}</span></div>
+            <div class="friend-status">${f.status}</div>
+          </div>
+          <button class="secondary-btn" style="border-color: ${f.included ? "var(--ice)" : "var(--border)"}; color: ${f.included ? "var(--ice)" : "var(--muted)"};" onclick="toggleFriendIncluded(${idx})">
+            ${f.included ? "В маршруте ✓" : "Не участвует"}
+          </button>
+        `;
+        list.appendChild(el);
+      });
+
+      const activeCount = friends.filter(f => f.included).length + 1;
+      document.getElementById("togetherSummary").innerHTML =
+        `<strong>Общий вектор (${activeCount} участника):</strong> «Модерн и ар-деко» + «Спешелти-кофе» + «Без толп» • Комфортный бюджет до 1 500 ₽ на человека • Темп прогулки: спокойный (2.5 ч).`;
+    }
+
+    function copyShareLink() {
+      const url = window.location.href;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      showToast("Ссылка на макет АВЕРО скопирована");
+    }
+
+    function renderAll() {
+      renderMap();
+      renderStops();
+      renderAudioAndQuiz();
+      renderProfile();
+      renderFriends();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
